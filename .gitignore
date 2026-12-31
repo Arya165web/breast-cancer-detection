@@ -27,3 +27,5 @@ data/
 
 # Note: models/best_model.joblib and reports/ are intentionally tracked
 # so the app and the results can be reproduced without retraining.
+
+.env

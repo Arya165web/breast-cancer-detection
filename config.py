@@ -42,9 +42,6 @@ TARGET_RECALL = 0.98
 # The chosen threshold is capped at the default 0.5, so the system is never
 # less sensitive to malignant cases than a standard classifier.
 DEFAULT_THRESHOLD = 0.5
-# The chosen threshold is never allowed to exceed the conventional 0.5, so
-# the system is never less sensitive than a default classifier.
-DEFAULT_THRESHOLD = 0.5
 
 # ---------------------------------------------------------------------------
 # Labels

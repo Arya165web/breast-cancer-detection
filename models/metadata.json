@@ -1,0 +1,172 @@
+{
+  "model_name": "Logistic Regression",
+  "positive_class": "Malignant",
+  "threshold": 0.4069932946939447,
+  "target_recall": 0.98,
+  "feature_names": [
+    "mean radius",
+    "mean texture",
+    "mean perimeter",
+    "mean area",
+    "mean smoothness",
+    "mean compactness",
+    "mean concavity",
+    "mean concave points",
+    "mean symmetry",
+    "mean fractal dimension",
+    "radius error",
+    "texture error",
+    "perimeter error",
+    "area error",
+    "smoothness error",
+    "compactness error",
+    "concavity error",
+    "concave points error",
+    "symmetry error",
+    "fractal dimension error",
+    "worst radius",
+    "worst texture",
+    "worst perimeter",
+    "worst area",
+    "worst smoothness",
+    "worst compactness",
+    "worst concavity",
+    "worst concave points",
+    "worst symmetry",
+    "worst fractal dimension"
+  ],
+  "feature_stats": {
+    "mean radius": {
+      "max": 28.11,
+      "mean": 14.160695214105795
+    },
+    "mean texture": {
+      "max": 39.28,
+      "mean": 19.317027707808567
+    },
+    "mean perimeter": {
+      "max": 188.5,
+      "mean": 92.15438287153653
+    },
+    "mean area": {
+      "max": 2501.0,
+      "mean": 658.5992443324938
+    },
+    "mean smoothness": {
+      "max": 0.1447,
+      "mean": 0.09593375314861462
+    },
+    "mean compactness": {
+      "max": 0.3454,
+      "mean": 0.10287196473551638
+    },
+    "mean concavity": {
+      "max": 0.4268,
+      "mean": 0.08875891612090679
+    },
+    "mean concave points": {
+      "max": 0.2012,
+      "mean": 0.04870773047858942
+    },
+    "mean symmetry": {
+      "max": 0.2906,
+      "mean": 0.18059874055415617
+    },
+    "mean fractal dimension": {
+      "max": 0.09744,
+      "mean": 0.06263201511335013
+    },
+    "radius error": {
+      "max": 2.873,
+      "mean": 0.40323425692695214
+    },
+    "texture error": {
+      "max": 4.885,
+      "mean": 1.1958586901763224
+    },
+    "perimeter error": {
+      "max": 21.98,
+      "mean": 2.8477141057934507
+    },
+    "area error": {
+      "max": 542.2,
+      "mean": 40.43037531486146
+    },
+    "smoothness error": {
+      "max": 0.03113,
+      "mean": 0.006941952141057935
+    },
+    "compactness error": {
+      "max": 0.1064,
+      "mean": 0.024994105793450884
+    },
+    "concavity error": {
+      "max": 0.396,
+      "mean": 0.03205915516372796
+    },
+    "concave points error": {
+      "max": 0.05279,
+      "mean": 0.011671387909319899
+    },
+    "symmetry error": {
+      "max": 0.07895,
+      "mean": 0.0202063677581864
+    },
+    "fractal dimension error": {
+      "max": 0.02984,
+      "mean": 0.003707151133501259
+    },
+    "worst radius": {
+      "max": 36.04,
+      "mean": 16.316886649874057
+    },
+    "worst texture": {
+      "max": 49.54,
+      "mean": 25.7388161209068
+    },
+    "worst perimeter": {
+      "max": 251.2,
+      "mean": 107.53362720403024
+    },
+    "worst area": {
+      "max": 4254.0,
+      "mean": 884.9680100755667
+    },
+    "worst smoothness": {
+      "max": 0.2226,
+      "mean": 0.13250100755667507
+    },
+    "worst compactness": {
+      "max": 1.058,
+      "mean": 0.2539174307304786
+    },
+    "worst concavity": {
+      "max": 1.252,
+      "mean": 0.27464435768261963
+    },
+    "worst concave points": {
+      "max": 0.291,
+      "mean": 0.11532252392947102
+    },
+    "worst symmetry": {
+      "max": 0.6638,
+      "mean": 0.2910299748110831
+    },
+    "worst fractal dimension": {
+      "max": 0.2075,
+      "mean": 0.08377103274559194
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9883720930232558,
+    "precision": 1.0,
+    "recall": 0.96875,
+    "f1": 0.9841269841269841,
+    "roc_auc": 0.9971064814814815
+  },
+  "versions": {
+    "python": "3.13.7",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1"
+  }
+}

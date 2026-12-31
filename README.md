@@ -1,204 +1,242 @@
 # Breast Cancer Detection System
 
-A machine learning pipeline that classifies breast tumours as
-**Malignant** or **Benign** from the Wisconsin Diagnostic Breast Cancer
-(WDBC) dataset, with a Streamlit app for real-time prediction.
+A machine learning pipeline that classifies breast tumours as **Malignant** or **Benign** using the Wisconsin Diagnostic Breast Cancer (WDBC) dataset, with an interactive Streamlit application for prediction.
 
-Built for the Code-a-Nova ML Developer Internship take-home task.
+> **Disclaimer:** This project is intended for educational purposes only and is not a medical diagnosis tool.
 
-> **Disclaimer:** This system is for educational purposes and not a
-> medical diagnosis tool.
+**Repository:** [GitHub – Breast Cancer Detection](https://github.com/Arya165web/breast-cancer-detection)
 
-  ----------------------------------- -------------------------------------------------------------
-  **Repository**                      `<add GitHub URL>`
-
-  **Live demo**                       `<optional: add Streamlit Cloud / Hugging Face Spaces URL>`
-
-  **Demo video**                      `<add Loom / video URL>`
-
-  **Colab**                           `<optional: add Colab link>`
-  ----------------------------------- -------------------------------------------------------------
-
-------------------------------------------------------------------------
+---
 
 ## Highlights
 
--   Three models compared: Logistic Regression, Random Forest, XGBoost
--   Hyperparameters tuned with `GridSearchCV` using stratified 5-fold
-    cross-validation and ROC-AUC scoring
--   Leakage-free workflow: preprocessing and scaling are inside a
-    scikit-learn Pipeline
--   Malignant is treated as the positive class because missing cancer
-    cases is the costly error
--   Model selection prioritises malignant recall, then precision, then
-    ROC-AUC
--   Streamlit application for real-time prediction with confidence score
+- Three machine learning models compared: Logistic Regression, Random Forest and XGBoost.
+- Hyperparameter tuning using `GridSearchCV` with stratified 5-fold cross-validation and ROC-AUC scoring.
+- Leakage-free preprocessing using a scikit-learn Pipeline.
+- Malignant cases treated as the positive class to prioritise cancer detection.
+- Model selection prioritises malignant recall, followed by precision and ROC-AUC.
+- Decision threshold selected using validation data.
+- Interactive Streamlit application with prediction probabilities and confidence scores.
 
-------------------------------------------------------------------------
+---
 
 ## Dataset
 
-**Wisconsin Diagnostic Breast Cancer (WDBC)** contains 569 samples and
-30 numeric features computed from digitised images of fine needle
-aspirates (FNA) of breast masses.
+The **Wisconsin Diagnostic Breast Cancer (WDBC)** dataset contains 569 samples and 30 numeric features computed from digitised images of fine needle aspirates (FNA) of breast masses.
 
-Classes: - Benign: 357 samples - Malignant: 212 samples
+**Class distribution:**
+- Benign: 357 samples
+- Malignant: 212 samples
 
-The dataset is loaded using scikit-learn:
+The dataset is loaded directly through scikit-learn:
 
-``` python
+```python
 from sklearn.datasets import load_breast_cancer
 ```
 
-No external data files are stored in the repository.
+No external dataset files are required.
 
-------------------------------------------------------------------------
+---
 
 ## Project Structure
 
-    breast-cancer-detection/
-    ├── README.md
-    ├── requirements.txt
-    ├── .gitignore
-    ├── config.py
-    ├── notebooks/
-    │   └── breast_cancer_detection.ipynb
-    ├── src/
-    │   ├── data_loader.py
-    │   ├── preprocessing.py
-    │   ├── models.py
-    │   ├── train.py
-    │   ├── evaluate.py
-    │   └── predict.py
-    ├── app/
-    │   └── streamlit_app.py
-    ├── models/
-    │   ├── best_model.joblib
-    │   └── metadata.json
-    └── reports/
-        ├── results.csv
-        └── figures/
+```text
+breast-cancer-detection/
+│
+├── app/
+│   └── streamlit_app.py
+│
+├── models/
+│   ├── best_model.joblib
+│   └── metadata.json
+│
+├── notebooks/
+│   └── breast_cancer_detection.ipynb
+│
+├── reports/
+│   ├── results.csv
+│   └── figures/
+│       ├── confusion_matrix_logistic_regression.png
+│       ├── confusion_matrix_random_forest.png
+│       ├── confusion_matrix_xgboost.png
+│       └── roc_curves_test.png
+│
+├── src/
+│   ├── __init__.py
+│   ├── data_loader.py
+│   ├── evaluate.py
+│   ├── models.py
+│   ├── predict.py
+│   ├── preprocessing.py
+│   └── train.py
+│
+├── config.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-------------------------------------------------------------------------
+---
 
 ## Installation
 
-Requires Python 3.9 or newer.
+**Requirements:** Python 3.9 or newer.
 
-``` bash
-python -m venv .venv
+### 1. Clone the repository
 
-# Windows
-.venv\Scripts\activate
-
-pip install -r requirements.txt
+```bash
+git clone https://github.com/Arya165web/breast-cancer-detection.git
+cd breast-cancer-detection
 ```
 
-------------------------------------------------------------------------
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt:**
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+**macOS/Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+---
 
 ## Usage
 
 ### 1. Train the Models
 
-``` bash
+```bash
 python -m src.train
 ```
 
-This creates:
+The training pipeline performs data splitting, preprocessing, hyperparameter tuning, model evaluation and final model selection.
 
--   `models/best_model.joblib`
--   `models/metadata.json`
--   `reports/results.csv`
--   Evaluation plots inside `reports/figures/`
+Generated files:
 
-### 2. Launch Streamlit App
+- `models/best_model.joblib`
+- `models/metadata.json`
+- `reports/results.csv`
+- Evaluation plots inside `reports/figures/`
 
-``` bash
+### 2. Launch the Streamlit Application
+
+```bash
 streamlit run app/streamlit_app.py
 ```
 
-The application predicts whether a tumour is Malignant or Benign and
-displays confidence.
+The application allows users to enter tumour measurements and obtain a Benign or Malignant prediction with associated probability and confidence information.
 
-### 3. Run Notebook
+### 3. Run the Jupyter Notebook
 
 Open:
 
-    notebooks/breast_cancer_detection.ipynb
+```text
+notebooks/breast_cancer_detection.ipynb
+```
 
-The notebook covers: - Exploratory Data Analysis - Data preprocessing -
-Model training - Hyperparameter tuning - Evaluation - Final model
-selection
+The notebook covers:
 
-------------------------------------------------------------------------
+- Exploratory Data Analysis
+- Data preprocessing
+- Model training
+- Hyperparameter tuning
+- Model evaluation
+- Final model selection
+
+---
 
 ## Methodology
 
-  -----------------------------------------------------------------------
-  Step                                Decision
-  ----------------------------------- -----------------------------------
-  Split                               Stratified train/validation/test
-                                      split
+| Step                  | Approach                                             |
+|-----------------------|------------------------------------------------------|
+| Dataset splitting     | Stratified train, validation and test split          |
+| Preprocessing         | StandardScaler inside a scikit-learn Pipeline        |
+| Models                | Logistic Regression, Random Forest and XGBoost       |
+| Hyperparameter tuning | GridSearchCV with stratified 5-fold cross-validation |
+| Scoring               | ROC-AUC                                              |
+| Model selection       | Malignant recall, precision and ROC-AUC              |
+| Final evaluation      | Held-out test set                                    |
+| Threshold selection   | Validation set (recall-focused)                      |
 
-  Preprocessing                       StandardScaler inside Pipeline
-                                      fitted only on training data
+The scaler is fitted within the training pipeline to prevent information leakage during cross-validation.
 
-  Models                              Logistic Regression, Random Forest,
-                                      XGBoost
-
-  Tuning                              GridSearchCV with stratified 5-fold
-                                      CV
-
-  Evaluation priority                 Malignant recall, precision,
-                                      ROC-AUC
-
-  Test usage                          Used only for final evaluation
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
+---
 
 ## Results
 
-Held-out test set results:
+**Held-out test set performance:**
 
-  Model                 Accuracy   Precision   Recall   F1      ROC-AUC
-  --------------------- ---------- ----------- -------- ------- ---------
-  Logistic Regression   0.988      1.000       0.969    0.984   0.997
-  Random Forest         0.988      1.000       0.969    0.984   1.000
-  XGBoost               1.000      1.000       1.000    1.000   1.000
+| Model               | Accuracy | Precision | Recall  | F1-score | ROC-AUC |
+|---------------------|----------|-----------|---------|----------|---------|
+| Logistic Regression | 98.84%   | 100.00%   | 96.88%  | 98.41%   | 99.71%  |
+| Random Forest       | 98.84%   | 100.00%   | 96.88%  | 98.41%   | 100.00% |
+| XGBoost             | 100.00%  | 100.00%   | 100.00% | 100.00%  | 100.00% |
+
+Model selection was performed using validation-set performance. Test-set results are reported only for final evaluation and were not used to select the model.
 
 ### Selected Model
 
-**XGBoost Classifier**
+**Logistic Regression**
 
-### Justification
+Logistic Regression was selected based on validation performance, achieving the highest validation ROC-AUC of 0.9977 while maintaining 100% malignant recall. It also provides a simpler and more interpretable model. The held-out test set was reserved for final evaluation rather than model selection.
 
-XGBoost was selected because it achieved the highest malignant recall
-(1.000) while maintaining perfect precision and ROC-AUC on the held-out
-test set.
+The selected model's test-set performance:
 
-------------------------------------------------------------------------
+- Accuracy: 98.84%
+- Precision: 100.00%
+- Recall: 96.88%
+- F1-score: 98.41%
+- ROC-AUC: 99.71%
+- Decision threshold: approximately 0.407
+
+---
 
 ## Medical AI Considerations
 
--   False negatives are more costly than false positives in cancer
-    detection.
--   Malignant recall is prioritised over accuracy.
--   Threshold selection is performed using validation data.
--   The test set is used only once for final reporting.
+- False negatives are particularly costly in cancer detection.
+- Malignant recall is prioritised over accuracy during model selection.
+- Decision threshold selection is performed using validation data.
+- The held-out test set is reserved for final performance evaluation.
 
-------------------------------------------------------------------------
+---
 
 ## Limitations
 
--   The WDBC dataset is small with 569 samples.
--   Results may not generalise to other hospitals, devices, or
-    populations.
--   This is an educational prototype and not a medical diagnosis system.
+- The WDBC dataset contains only 569 samples.
+- Results may not generalise to other hospitals, devices or populations.
+- Performance on a single held-out test set does not establish clinical reliability.
+- This project is an educational machine learning prototype and must not be used for medical diagnosis or treatment decisions.
 
-------------------------------------------------------------------------
+---
 
 ## Tech Stack
 
-Python, pandas, NumPy, scikit-learn, XGBoost, matplotlib, seaborn,
-Streamlit, Jupyter
+- **Programming:** Python
+- **Data Processing:** NumPy, pandas
+- **Machine Learning:** scikit-learn, XGBoost
+- **Visualisation:** Matplotlib, Seaborn
+- **Application:** Streamlit
+- **Notebook Environment:** Jupyter
+- **Model Persistence:** Joblib
