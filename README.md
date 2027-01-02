@@ -14,14 +14,13 @@ Try the deployed application here: [Breast Cancer Detection – Live Application
 ## 📸 Application Screenshots
 
 ### Home Page
-![Application Home](screenshots/home.png)
+![Application Home](screenshots/Home%20Page.png)
 
 ### Benign Prediction
-![Benign Prediction](screenshots/benign-prediction.png)
+![Benign Prediction](screenshots/Benign%20Prediction.png)
 
 ### Malignant Prediction
-![Malignant Prediction](screenshots/malignant-prediction.png)
-
+![Malignant Prediction](screenshots/Malignant%20Prediction.png)
 
 ## Highlights
 
