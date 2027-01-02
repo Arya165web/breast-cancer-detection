@@ -84,10 +84,10 @@ breast-cancer-detection/
 │   ├── preprocessing.py
 │   └── train.py
 │
-| screenshots/
-│   ├── home.png
-│   ├── benign-prediction.png
-│   └── malignant-prediction.png
+├── screenshots/
+│   ├── Home Page.png
+│   ├── Benign Prediction.png
+│   └── Malignant Prediction.png
 |
 ├── config.py
 ├── requirements.txt
