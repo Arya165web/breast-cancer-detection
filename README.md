@@ -6,7 +6,22 @@ A machine learning pipeline that classifies breast tumours as **Malignant** or *
 
 **Repository:** [GitHub – Breast Cancer Detection](https://github.com/Arya165web/breast-cancer-detection)
 
+## Live Demo
+
+Try the deployed application here: [Breast Cancer Detection – Live Application](https://breast-cancer-detection-arya-bachchuwar.streamlit.app/)
 ---
+
+## 📸 Application Screenshots
+
+### Home Page
+![Application Home](screenshots/home.png)
+
+### Benign Prediction
+![Benign Prediction](screenshots/benign-prediction.png)
+
+### Malignant Prediction
+![Malignant Prediction](screenshots/malignant-prediction.png)
+
 
 ## Highlights
 
@@ -70,6 +85,11 @@ breast-cancer-detection/
 │   ├── preprocessing.py
 │   └── train.py
 │
+| screenshots/
+│   ├── home.png
+│   ├── benign-prediction.png
+│   └── malignant-prediction.png
+|
 ├── config.py
 ├── requirements.txt
 ├── README.md
